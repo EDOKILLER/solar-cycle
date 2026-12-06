@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# PyInstaller output
+build/
+dist/
+*.spec
+.venv*/
+# self-test and build logs written when running locally
+autotest*.txt
+compila*.txt

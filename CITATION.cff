@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and credit the data providers listed in README.md (WDC-SILSO, RGO/USAF/NOAA via D. Hathaway, NOAA SWPC, Wilcox Solar Observatory)."
+title: "The Solar Cycle (Il ciclo del Sole): sunspots since 1700, the butterfly diagram of 150 years of sunspot groups, north-south asymmetry and polar fields, and solar cycle 25 compared with all previous cycles"
+authors:
+  - family-names: Battistel
+    given-names: Edoardo
+version: "1.0"
+date-released: 2026-12-06
+license: BSD-3-Clause
+repository-code: "https://github.com/EDOKILLER/solar-cycle"
+keywords:
+  - solar cycle
+  - sunspots
+  - butterfly diagram
+  - Spörer's law
+  - Waldmeier effect
+  - SILSO
+  - solar cycle 25
+  - polar field
