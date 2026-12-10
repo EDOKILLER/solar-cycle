@@ -1,0 +1,68 @@
+IL CICLO DEL SOLE 1.0 – le macchie solari dal 1700 a oggi
+© 2026 Edoardo Battistel · licenza BSD-3
+
+Che cosa fa
+-----------
+Rifà i grafici classici del ciclo solare con i dati ufficiali, aggiornati ogni volta che si apre:
+  - Numero: numero di macchie (SILSO V2.0) annuale dal 1700, mensile e lisciato su 13 mesi dal 1749,
+    con i cicli numerati; previsioni NOAA (con la forchetta) e SILSO, previsione del 2019 per il ciclo 25;
+  - Farfalla: diagramma a farfalla di tutti i gruppi di macchie dal 1874 (Royal Greenwich Observatory
+    fino al 1976, poi USAF/NOAA con le aree × 1,4 come Hathaway), una colonna per rotazione del Sole
+    (27,3 giorni) e una riga per grado di latitudine; latitudine media (legge di Spörer); le regioni
+    attive di oggi (NOAA) come stelline verdi; sotto, l'area totale delle macchie;
+  - Nord e Sud: area delle macchie nei due emisferi, asimmetria (N − S)/(N + S), campo dei poli
+    del Wilcox Solar Observatory dal 1976 (l'inversione dei poli del ciclo 25 è già avvenuta);
+  - Confronto: il ciclo 25 contro tutti i cicli dal 1755 (media ± 1σ) e i tre cicli più simili;
+  - Cicli: tabella di minimi, massimi, salita e durata di ogni ciclo; regola di Waldmeier;
+  - Note (spiegazioni in italiano) e Registro.
+Periodo dei grafici: dal 1700, dal 1874, ultimi 5 cicli, ultimi 2 cicli.
+Scheda (in inglese) in ~/Scrivania/Astronomia/Ciclo_sole/Risultati/<data_ora>/:
+  solar_cycle_report_<data>.pdf (7 pagine), un PNG per grafico, solar_cycles_<data>.csv.
+
+Dati e rete
+-----------
+Cache in ~/Scrivania/Astronomia/Ciclo_sole/cache/ (la prima volta copia i file della prova di rete
+e scarica l'archivio dei gruppi di macchie 1874–2024, 5,6 MB, più gli anni 2025 e 2026).
+SILSO e NOAA si rinfrescano dopo un giorno (le regioni di oggi dopo 3 ore), i gruppi di macchie dell'anno
+in corso dopo 3 giorni, il campo dei poli dopo una settimana; «Aggiorna i dati» li riscarica subito.
+Se la rete non risponde il programma usa le copie già scaricate (avviso nel Registro).
+Ogni richiesta ha un tempo massimo di 30 s; solo IPv4 (i server NASA/NOAA in IPv6 fanno aspettare 30 s).
+
+Comandi
+-------
+  python3 ciclo_sole.py                 finestra
+  python3 ciclo_sole.py --autotest      prove dei lettori, dei calcoli sui dati veri (minimi SILSO
+                                        ritrovati, legge di Spörer in ogni ciclo…), dei grafici, della
+                                        scheda e della finestra a 100/150/200 % (libreria comune)
+  python3 ciclo_sole.py --scala 200     dimensione del testo all'avvio
+  python3 ciclo_sole.py --scheda        scheda PDF + PNG + CSV senza finestra
+  python3 ciclo_sole.py --senza-rete    usa solo i dati già scaricati
+
+Compilare e installare
+----------------------
+  cd ~/Claude/Astropy/programma_ciclo_sole/versione_1.0
+  bash crea_eseguibile_ubuntu.sh 2>&1 | tee ~/Claude/Astropy/ciclo_sole_compila.txt
+Fa l'autotest, crea dist/CicloSole, rifà l'autotest sull'eseguibile e lo installa nel menu
+e sulla Scrivania (StartupWMClass=Ciclosole).
+
+File
+----
+  ciclo_sole.py         finestra (libreria comune finestra_comune.py 1.1, copiata qui)
+  motore_ciclo.py       scaricamenti, lettura dei file, cicli, farfalla, grafici, PDF e CSV
+  finestra_comune.py    libreria comune delle finestre, versione 1.1 (non modificare qui)
+  crea_icona.py         disegna ciclo_sole.png / .ico
+  crea_eseguibile_ubuntu.sh
+
+Fonti
+-----
+Source: WDC-SILSO, Royal Observatory of Belgium, Brussels (CC BY-NC 4.0) · Clette et al. 2014,
+Space Sci. Rev. 186, 35 (numero di macchie V2.0) · Royal Greenwich Observatory / USAF / NOAA sunspot
+groups, database di D. Hathaway (solarcyclescience.com; Hathaway 2015, Living Rev. Sol. Phys. 12, 4) ·
+NOAA Space Weather Prediction Center (indici, previsioni, regioni attive) · Wilcox Solar Observatory
+polar field (Svalgaard, Duvall e Scherrer 1978; J. T. Hoeksema, Stanford) · Waldmeier 1935 · Spörer 1880.
+
+Da fare nella 1.1
+-----------------
+Previsione propria del ciclo 26 (campo dei poli al minimo, forma tipica dei cicli di Hathaway),
+legge di Joy (servono le macchie singole: Debrecen per ora risponde 403), immagine HMI di oggi,
+scheda sulla pagina del NAS (Il Sole, :8095).

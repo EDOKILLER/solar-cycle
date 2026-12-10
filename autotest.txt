@@ -1,0 +1,53 @@
+=== AUTOTEST Il ciclo del Sole 1.0 – 06/12/2026 12:55:04
+Python 3.14.4, numpy 2.3.5, matplotlib 3.10.7+dfsg1
+--- 1. Lettori dei file (righe d'esempio)
+  OK   lettura SILSO
+  OK   tabella dei cicli – 1 righe (solo la prima è consecutiva)
+  OK   gruppi di macchie (colonne 41–44 area, 64–68 latitudine) – riga 1874 di soli zeri = giorno osservato senza macchie
+  OK   campo dei poli Wilcox
+  OK   date
+--- 2. Finestra e dati veri
+   · controllo i dati (SILSO, Greenwich/NOAA, NOAA SWPC, Wilcox)…
+   · leggo i gruppi di macchie dal 1874…
+   · letti 255677 gruppi-giorno, 25 cicli
+   · pronto: 25 cicli, 255677 gruppi di macchie-giorno; ciclo 25 in corso
+--- 3. Calcoli sui dati veri
+  OK   lettura SILSO
+  OK   tabella dei cicli – 1 righe (solo la prima è consecutiva)
+  OK   gruppi di macchie (colonne 41–44 area, 64–68 latitudine) – riga 1874 di soli zeri = giorno osservato senza macchie
+  OK   campo dei poli Wilcox
+  OK   date
+  OK   SILSO annuale dal 1700 – 326 anni
+  OK   SILSO mensile fino a ieri – nov 2026
+  OK   almeno 25 cicli – 25
+  OK   minimi della tabella SILSO confermati dai dati lisciati – scarto massimo 0.0, mese diverso al massimo di 4 (minimi piatti) su 24 cicli
+  OK   massimo del ciclo in corso – ciclo 25: 160.9 a ott 2024
+       latitudine media all'inizio → alla fine del ciclo: 12: 19.1° → 8.4°; 13: 19.4° → 8.2°; 14: 18.0° → 7.8°; 15: 19.2° → 7.7°; 16: 20.7° → 9.2°; 17: 23.6° → 9.6°; 18: 22.6° → 8.7°; 19: 23.0° → 10.2°; 20: 20.3° → 10.5°; 21: 21.0° → 9.6°; 22: 22.8° → 9.9°; 23: 22.2° → 7.7°; 24: 19.8° → 9.5°
+  OK   legge di Spörer in ogni ciclo dal 12 (inizio più alto di 5° rispetto alla fine) – 13/13 cicli
+  OK   macchie quasi tutte entro 40° di latitudine – 99.78 %
+  OK   cicli simili al ciclo in corso – 15 (17), 16 (18), 12 (23)
+--- 4. Grafici in tutte le schede e con tutte le scelte
+--- 5. Scheda PDF + PNG + CSV
+   · salvato sunspot_number_since_1700_2026-12-06.png
+   · salvato sunspot_number_last_5_cycles_2026-12-06.png
+   · salvato butterfly_diagram_2026-12-06.png
+   · salvato north_south_polar_field_2026-12-06.png
+   · salvato cycle_comparison_2026-12-06.png
+   · salvato cycle_heights_waldmeier_2026-12-06.png
+   · scheda salvata: solar_cycle_report_2026-12-06.pdf, sunspot_number_since_1700_2026-12-06.png, sunspot_number_last_5_cycles_2026-12-06.png, butterfly_diagram_2026-12-06.png, north_south_polar_field_2026-12-06.png, cycle_comparison_2026-12-06.png, cycle_heights_waldmeier_2026-12-06.png, solar_cycles_2026-12-06.csv
+--- 6. Controllo della finestra (libreria comune)
+  scala 100 %: finestra 2704×1456 pixel, riga 49 px, dpi grafici 250
+  scala 150 %: finestra 2704×1456 pixel, riga 73 px, dpi grafici 372
+  scala 200 %: finestra 2704×1456 pixel, riga 96 px, dpi grafici 490
+  1525 controlli della finestra, 0 problemi
+--- RIASSUNTO
+  OK   lettori dei file  – 5/5
+  OK   dati caricati  – 25 cicli, 153 anni di gruppi, 255677 gruppi-giorno
+  OK   gruppi di macchie completi (1874–oggi)  – 153 anni
+  OK   calcoli sui dati veri  – 13/13
+  OK   cinque grafici disegnati con i 4 periodi e le spunte  – 20 disegni
+  OK   tabella dei cicli  – 25 righe
+  OK   scheda PDF + 6 PNG + CSV  – solar_cycle_report_2026-12-06.pdf 417 kB, 6 PNG
+  OK   finestra  – 1525 controlli, 0 problemi
+  OK   nessun errore nella finestra
+9/9 – AUTOTEST SUPERATO
